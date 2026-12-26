@@ -1,4 +1,4 @@
-# WildsQuêtesPerso
+# MH Wilds QP
 
 Outil communautaire pour créer, partager et découvrir des quêtes personnalisées pour Monster Hunter Wilds.
 
@@ -30,7 +30,7 @@ Plateforme pour soumettre et parcourir les quêtes partagées par la communauté
 ## Structure du projet
 
 ```
-mhwilds-qp/
+mh-wilds-qp/
 ├── index.html              # Générateur de quêtes
 ├── assets/js/              # Logique JS (app, data, ui, monsters, rewards, quest)
 ├── datas/
