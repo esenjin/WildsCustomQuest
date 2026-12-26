@@ -484,7 +484,7 @@ function updateQuestSummary() {
                     const gradeLabels = { 1: 'Faible', 2: 'Modéré', 3: 'Standard', 4: 'Puissant', 5: 'Extrême' };
                     return `${gradeStars} Grade ${grade} — ${gradeLabels[grade] ?? grade}`;
                 })()}</div>
-                <div><strong>Lieu :</strong> ${quest._DataList._Stage._Name}</div>
+                <div><strong>Lieu :</strong> ${getZoneLabel(String(quest._DataList._Stage._Value))}</div>
                 ${(quest._DataList._BossRushParams ?? []).some(p => p._PopType === 2)
                     ? '<div><strong>Mode :</strong> <span style="color:var(--accent)">⚔ Séquentiel</span></div>'
                     : ''}

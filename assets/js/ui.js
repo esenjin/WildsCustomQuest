@@ -230,6 +230,13 @@ function setupEventListeners() {
         updateMonsterPreview();
         updateRewardItemNames();
 
+        // Message en anglais : il s'adresse aux visiteurs non francophones
+        showAlert(
+            'Only monster and item names are translated. The interface stays in French.',
+            'success',
+            10000
+        );
+
         // Le fichier reward_list.json est déjà multilingue, pas besoin de rechargement
         console.log(`Langue changée : ${currentLanguage}`);
     });
