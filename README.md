@@ -2,8 +2,8 @@
 
 Outil communautaire pour créer, partager et découvrir des quêtes personnalisées pour Monster Hunter Wilds.
 
-- **[Accès création de quêtes](https://concepts.esenjin.xyz/mhwilds-qp)**
-- **[Accès hub communautaire](https://concepts.esenjin.xyz/mhwilds-qp/partage)**
+- **[Accès création de quêtes](https://cila.camelia-studio.org/mh-wilds-qp/)**
+- **[Accès hub communautaire](https://cila.camelia-studio.org/mh-wilds-qp//partage)**
 
 ---
 
@@ -51,7 +51,7 @@ mhwilds-qp/
 
 ## Installation rapide
 
-Voir [le wiki](https://git.crystalyx.net/Esenjin_Asakha/WildsQuetesPerso/wiki/) pour le guide complet, ainsi que la FAQ.
+Voir [le wiki](https://git.crystalyx.net/camelia-studio/MW-Wilds-QP/wiki/) pour le guide complet, ainsi que la FAQ.
 
 ---
 
