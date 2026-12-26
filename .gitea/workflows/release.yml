@@ -1,0 +1,51 @@
+# Pousser un tag X.Y.Z depuis master :
+#   1. crée la release en brouillon, notes générées depuis les commits (Cocogitto) ;
+#   2. vérifie APP_VERSION, attache le ZIP du site et publie la release ;
+#   3. envoie le contenu du ZIP par FTP.
+# Si une étape échoue avant la publication, la release reste en brouillon.
+name: Release
+
+on:
+  push:
+    tags: ['*']
+
+jobs:
+  draft:
+    uses: camelia-studio/ci-common/.gitea/workflows/release-draft.yml@v1.4.0
+
+  # static-package plutôt que php-package, qui exige un composer.json : le site n'a pas de dépendances.
+  package:
+    needs: draft
+    uses: camelia-studio/ci-common/.gitea/workflows/static-package.yml@v1.4.0
+    with:
+      app_name: mh-wilds-qp
+      source_dir: .
+      paths: |
+        assets
+        datas
+        favicon.ico
+        index.html
+        logo.png
+        partage
+      build_command: bash .gitea/scripts/check-version.sh
+
+  # Passage à blanc tant que la variable DEPLOY_MODE du dépôt ne vaut pas « deploy ».
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        run: bash .gitea/scripts/deploy.sh
+        env:
+          MODE: ${{ vars.DEPLOY_MODE || 'dry-run' }}
+          TAG: ${{ github.ref_name }}
+          RELEASES_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download
+          FTP_HOST: ${{ secrets.HOST }}
+          FTP_USERNAME: ${{ secrets.USERNAME }}
+          FTP_PASSWORD: ${{ secrets.PASSWORD }}

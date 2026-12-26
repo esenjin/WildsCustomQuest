@@ -55,6 +55,21 @@ Voir [le wiki](https://git.crystalyx.net/camelia-studio/MW-Wilds-QP/wiki/) pour 
 
 ---
 
+## Publier une version
+
+1. Mettre à jour `APP_VERSION` et `APP_VERSION_NAME` dans `partage/config.php`, sur `master`.
+2. Pousser un tag du même numéro (`X.Y.Z`).
+
+La CI crée la release, y attache le ZIP du site, puis l'envoie par FTP. Les workflows viennent de [ci-common](https://git.crystalyx.net/camelia-studio/ci-common), sauf l'envoi (`.gitea/scripts/deploy.sh`), qui préserve les données de `partage/`.
+
+- **Secrets du dépôt** : `HOST`, `USERNAME` et `PASSWORD` (accès FTP).
+- **Variable `DEPLOY_MODE`** : `deploy` pour mettre en ligne à chaque tag. Sans elle, l'envoi est un passage à blanc qui ne modifie rien.
+- **Notes de release** : générées à partir des commits au format Conventional Commits (`feat: …`, `fix: …`). Les autres commits n'y figurent pas ; titre et notes restent modifiables à la main.
+- **Revenir en arrière** : lancer le workflow *Deploy* avec le tag d'une release précédente créée par cette CI.
+- **Fichier retiré du projet** : le supprimer aussi à la main sur le serveur, la CI n'y supprime rien.
+
+---
+
 ## Crédits
 
 - **kassent** — mod [Custom Quest Loader](https://www.nexusmods.com/monsterhunterwilds/mods/1096) et données [mhwilds_datas](https://github.com/kassent/mhwilds_data)

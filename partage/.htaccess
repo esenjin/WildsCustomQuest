@@ -1,0 +1,5 @@
+# Comptes, journaux, signalements et métadonnées des quêtes : lus par PHP, jamais par le navigateur.
+# Couvre aussi les sous-dossiers et les fichiers temporaires (users.json.tmp.1234).
+<FilesMatch "\.json(\.|$)">
+    Require all denied
+</FilesMatch>
