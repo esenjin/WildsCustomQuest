@@ -1,0 +1,38 @@
+name: Deploy
+
+# Lancement manuel, en plus de la mise en ligne automatique par release.yml.
+# Sert aussi à revenir en arrière, en indiquant le tag d'une release précédente.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag de la release (X.Y.Z)
+        required: true
+      mode:
+        description: dry-run liste les envois sans rien modifier, deploy met en ligne
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        run: bash .gitea/scripts/deploy.sh
+        env:
+          MODE: ${{ inputs.mode }}
+          TAG: ${{ inputs.tag }}
+          RELEASES_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download
+          FTP_HOST: ${{ secrets.HOST }}
+          FTP_USERNAME: ${{ secrets.USERNAME }}
+          FTP_PASSWORD: ${{ secrets.PASSWORD }}
