@@ -370,12 +370,16 @@ function getDifficultyRankId(questLevel, grade, variant) {
 
 
 
+/** Minuteur de disparition de l'alerte affichée */
+let alertTimer = null;
+
 /**
  * Affiche un message d'alerte temporaire en haut de page.
  * @param {string} message - Le texte à afficher.
  * @param {'error'|'success'} [type='error'] - Le type d'alerte (couleur).
+ * @param {number} [duration=5000] - Durée d'affichage en millisecondes.
  */
-function showAlert(message, type = 'error') {
+function showAlert(message, type = 'error', duration = 5000) {
     try {
         const alert = document.getElementById('alert-message');
         if (!alert) {
@@ -398,10 +402,12 @@ function showAlert(message, type = 'error') {
             alert.style.color           = '#e07070';
         }
 
-        // Disparition automatique après 5 secondes
-        setTimeout(() => {
+        // Disparition automatique ; le minuteur précédent est annulé pour ne pas
+        // masquer ce message avant la fin de son délai
+        clearTimeout(alertTimer);
+        alertTimer = setTimeout(() => {
             alert.style.display = 'none';
-        }, 5000);
+        }, duration);
     } catch (error) {
         console.error("Erreur lors de l'affichage de l'alerte :", error);
         console.log(message);
